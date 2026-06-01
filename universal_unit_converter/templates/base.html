@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}UUC — Universal Unit Converter{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'converter/css/main.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <div class="noise-overlay"></div>
+
+  <nav class="navbar">
+    <a href="{% url 'converter:home' %}" class="nav-brand">
+      <span class="brand-icon">⇄</span>
+      <span class="brand-text">UUC</span>
+      <span class="brand-sub">Universal Unit Converter</span>
+    </a>
+    <div class="nav-links">
+      {% for slug, cat in categories.items %}
+        <a href="{% url 'converter:convert' slug %}" class="nav-pill {% if request.resolver_match.kwargs.category == slug %}active{% endif %}">
+          {{ cat.label }}
+        </a>
+      {% endfor %}
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    {% for slug, cat in categories.items %}
+      <a href="{% url 'converter:convert' slug %}" class="mobile-link">{{ cat.label }}</a>
+    {% endfor %}
+  </div>
+
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-brand">⇄ UUC</span>
+      <span class="footer-note">Currency rates refresh every 30 minutes via open.er-api.com</span>
+      <span class="footer-copy">© 2024 Universal Unit Converter</span>
+    </div>
+  </footer>
+
+  <script src="{% static 'converter/js/main.js' %}"></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}UUC — Universal Unit Converter{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">10 Categories · Live Currency · Precise Results</div>
+    <h1 class="hero-title">
+      Convert<br>
+      <em>Anything.</em>
+    </h1>
+    <p class="hero-subtitle">
+      A professional-grade unit converter for engineers, scientists, students,<br>
+      and anyone who needs accurate, instant conversions.
+    </p>
+    <a href="{% url 'converter:convert' 'length' %}" class="hero-cta">
+      Start Converting <span class="cta-arrow">→</span>
+    </a>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-grid-pattern"></div>
+    <div class="float-badge badge-1">1 km = 1000 m</div>
+    <div class="float-badge badge-2">100°F = 37.8°C</div>
+    <div class="float-badge badge-3">1 TB = 1024 GB</div>
+    <div class="float-badge badge-4">1 USD ≈ live rate</div>
+  </div>
+</section>
+
+<section class="categories-section">
+  <div class="section-header">
+    <h2>Choose a Category</h2>
+    <p>Select any conversion type to get started</p>
+  </div>
+  <div class="categories-grid">
+    {% for slug, cat in categories.items %}
+    <a href="{% url 'converter:convert' slug %}" class="cat-card" data-category="{{ slug }}">
+      <div class="cat-card-inner">
+        <div class="cat-icon-wrap">
+          {% include "converter/icons.html" with icon=cat.icon %}
+        </div>
+        <div class="cat-info">
+          <h3>{{ cat.label }}</h3>
+          <span class="cat-count">{{ cat.units|length }} units</span>
+        </div>
+        {% if cat.live %}<span class="live-badge">LIVE</span>{% endif %}
+        <div class="cat-arrow">→</div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="stats-strip">
+  <div class="stat"><span class="stat-num">10</span><span class="stat-label">Categories</span></div>
+  <div class="stat-div"></div>
+  <div class="stat"><span class="stat-num">100+</span><span class="stat-label">Units</span></div>
+  <div class="stat-div"></div>
+  <div class="stat"><span class="stat-num">30</span><span class="stat-label">Currencies</span></div>
+  <div class="stat-div"></div>
+  <div class="stat"><span class="stat-num">Live</span><span class="stat-label">Exchange Rates</span></div>
+</section>
+{% endblock %}

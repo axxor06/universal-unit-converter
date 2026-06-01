@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% load converter_extras %}
+{% load static %}
+
+{% block title %}{{ cat.label }} Converter — UUC{% endblock %}
+
+{% block content %}
+<div class="convert-page">
+
+  <!-- Sidebar nav -->
+  <aside class="sidebar">
+    <div class="sidebar-label">Categories</div>
+    {% for slug, c in categories.items %}
+      <a href="{% url 'converter:convert' slug %}"
+         class="sidebar-item {% if slug == category %}active{% endif %}">
+        <span class="si-icon">{% include "converter/icons.html" with icon=c.icon %}</span>
+        <span>{{ c.label }}</span>
+        {% if c.live %}<span class="si-live">●</span>{% endif %}
+      </a>
+    {% endfor %}
+  </aside>
+
+  <!-- Main converter panel -->
+  <div class="converter-wrap">
+
+    <div class="converter-header">
+      <div class="ch-icon">{% include "converter/icons.html" with icon=cat.icon %}</div>
+      <div class="ch-text">
+        <h1>{{ cat.label }} Converter</h1>
+        <p>{{ units|length }} units available{% if is_currency %} · Live exchange rates{% endif %}</p>
+      </div>
+      {% if is_currency %}
+        <div class="rate-badge" id="rateBadge">
+          <span class="rate-dot"></span> Live Rates
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="converter-card" id="converterCard">
+      <!-- FROM -->
+      <div class="input-group from-group">
+        <label class="ig-label">From</label>
+        <div class="ig-row">
+          <div class="custom-select-wrap">
+            <select id="fromUnit" class="unit-select">
+              {% for key, unit in units.items %}
+                <option value="{{ key }}">{{ unit.label }} ({{ unit.symbol }})</option>
+              {% endfor %}
+            </select>
+            <div class="cs-arrow">▾</div>
+          </div>
+          <input
+            type="number"
+            id="fromValue"
+            class="value-input"
+            placeholder="Enter value"
+            value="1"
+            step="any"
+            autofocus
+          />
+        </div>
+      </div>
+
+      <!-- Swap button -->
+      <div class="swap-row">
+        <div class="swap-line"></div>
+        <button id="swapBtn" class="swap-btn" title="Swap units">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m18 8-4-4-4 4"/><path d="M14 4v10.54A4 4 0 1 1 6 17"/><path d="m6 16 4 4 4-4"/><path d="M10 20V9.46A4 4 0 1 1 18 7"/>
+          </svg>
+        </button>
+        <div class="swap-line"></div>
+      </div>
+
+      <!-- TO -->
+      <div class="input-group to-group">
+        <label class="ig-label">To</label>
+        <div class="ig-row">
+          <div class="custom-select-wrap">
+            <select id="toUnit" class="unit-select">
+              {% for key, unit in units.items %}
+                <option value="{{ key }}" {% if forloop.counter == 2 %}selected{% endif %}>{{ unit.label }} ({{ unit.symbol }})</option>
+              {% endfor %}
+            </select>
+            <div class="cs-arrow">▾</div>
+          </div>
+          <div class="result-display" id="resultDisplay">
+            <span id="resultValue" class="result-value">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result info bar -->
+      <div class="result-bar" id="resultBar">
+        <span id="resultFormula" class="result-formula"></span>
+        <button id="copyBtn" class="copy-btn" title="Copy result">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          Copy
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick reference table -->
+    <div class="ref-section">
+      <div class="ref-header">
+        <h3>Quick Reference</h3>
+        <span class="ref-sub">Common conversions from 1 {{ units|first_unit_label }}</span>
+      </div>
+      <div class="ref-table-wrap">
+        <table class="ref-table" id="refTable">
+          <thead>
+            <tr>
+              <th>Unit</th>
+              <th>Symbol</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody id="refTableBody">
+            <!-- filled by JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const CATEGORY = "{{ category }}";
+  const IS_CURRENCY = {{ is_currency|yesno:"true,false" }};
+  const UNITS = {
+    {% for key, unit in units.items %}
+    "{{ key }}": {"label": "{{ unit.label }}", "symbol": "{{ unit.symbol }}"},
+    {% endfor %}
+  };
+</script>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{% static 'converter/js/convert.js' %}"></script>
+{% endblock %}
