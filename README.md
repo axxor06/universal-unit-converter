@@ -1,5 +1,4 @@
 <div align="center">
-[![Live Demo](https://img.shields.io/badge/Live-Demo-22c55e?style=for-the-badge&logo=googlechrome&logoColor=white)](https://arjunkrishnanps.pythonanywhere.com/converter/)
 <br/>
 
 ```
@@ -353,3 +352,5 @@ Made with ♥ using Django &nbsp;·&nbsp; Dark theme, no ads, no tracking
 [![Open Source](https://img.shields.io/badge/Open%20Source-❤-red?style=flat-square)](https://github.com)
 
 </div>
+<h2>Live = https://arjunkrishnanps.pythonanywhere.com/converter/</h2>
+
