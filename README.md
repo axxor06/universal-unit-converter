@@ -46,7 +46,7 @@ Designed for engineers, students, developers, and anyone who needs accurate, fas
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/yourusername/universal-unit-converter.git
+git clone https://github.com/axxor06/universal-unit-converter.git
 cd universal-unit-converter
 
 # 2. Create a virtual environment
